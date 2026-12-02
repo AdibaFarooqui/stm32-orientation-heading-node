@@ -1,0 +1,43 @@
+# macOS metadata
+.DS_Store
+__MACOSX/
+._*
+
+# CubeIDE build output
+Debug/
+Release/
+build/
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.srec
+*.su
+*.cyclo
+*.d
+*.o
+
+# Local Eclipse workspace state
+.metadata/
+
+# Temporary files
+*.tmp
+*~
+*.swp
+*.swo
+ST-LINK_GDB_server_*.*
+STM32CubeProgrammer_*.*
+
+# Local editor settings
+.vscode/
+.idea/
+cmake-build-*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# New recordings generated locally
+/matlab/recordings/
+/recordings/
