@@ -1,6 +1,6 @@
 # STM32 Orientation and Heading Sensor Node
 
-A FreeRTOS-based orientation and heading sensor node developed on the STM32 NUCLEO-G474RE as a final-year BEng Computer Science project at Anglia Ruskin University.
+A FreeRTOS-based orientation and heading sensor node developed on the STM32 NUCLEO-G474RE. 
 
 The firmware combines accelerometer, gyroscope and magnetometer measurements using BasicVQF, with magnetometer calibration and stationary startup gyroscope-bias correction. MATLAB tools support recording, live visualisation and calibration.
 
