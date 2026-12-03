@@ -41,7 +41,7 @@ Keep this folder structure intact.
 | Magnetometer data-ready | PC0 |
 | USART2 TX / RX | PA2 / PA3, through ST-LINK virtual COM |
 
-Ensure the sensor data-ready outputs reach the listed MCU pins.
+With power disconnected, mount the X-NUCLEO-IKS01A1 onto the NUCLEO-G474RE, aligning and fully seating the stacking headers. With the standard board configuration, these headers provide the listed connections; no separate jumper wires are required.
 
 ## Build and Run
 
@@ -68,13 +68,15 @@ The following files are in `STM32_Orientation_Heading_Node/Core/Src/`:
 
 ## MATLAB Tools
 
-Set MATLAB's Current Folder to `matlab` and identify the board's port:
+Open the folder containing the supplied MATLAB scripts, or add it to the MATLAB search path. Then list the available serial ports:
 
 ```matlab
 serialportlist("available")
 ```
 
-Replace `COM5` below with the returned port name. On macOS, this usually starts with `/dev/cu.usbmodem`.
+Replace `COM5` in the examples with the board's port name. On macOS, this usually starts with `/dev/cu.usbmodem`. If several ports are listed, compare the list with the board disconnected and connected.
+
+Close any serial terminal before starting the recorder or viewer.
 
 ### Record Data
 
@@ -84,7 +86,7 @@ Record for 60 seconds:
 [I, S, F, B] = record_compass_test("COM5", 60);
 ```
 
-Results are saved in a timestamped folder under `recordings/`, including the raw serial log, CSV files and `recording.mat`.
+The recorder creates `recordings/compass_<timestamp>/` beneath MATLAB's current working folder. It saves the raw serial log, parsed CSV files and `recording.mat`. Normal recording does not require a reset; to capture startup behaviour, start the recorder before resetting the board.
 
 The returned tables contain sensor events (`I`), system diagnostics (`S`), orientation (`F`) and I²C diagnostics (`B`). Runtime `U` records remain in the raw log but are not parsed separately.
 
